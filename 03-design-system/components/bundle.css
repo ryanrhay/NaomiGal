@@ -1,0 +1,39 @@
+/* Naomi Gal Design System — components/bundle.css
+   Loaded after tokens.css. tokens.css gives each .ng-* class its font
+   (family, size, weight, line height, tracking, italic) from tokens.json;
+   these rules add the rest of each class: case, colour and wrapping. */
+.ng-eyebrow {
+  text-transform: uppercase;
+  color: var(--fg3);
+}
+.ng-display {
+  text-transform: uppercase;
+  color: var(--fg1);
+}
+.ng-h1 {
+  color: var(--fg1);
+}
+.ng-h2 {
+  color: var(--fg1);
+}
+.ng-h3 {
+  color: var(--fg1);
+}
+.ng-lede {
+  color: var(--fg2);
+}
+.ng-body {
+  color: var(--fg2);
+}
+/* The story voice — present tense, italic, reverent */
+.ng-story {
+  color: var(--fg1);
+  text-wrap: pretty;
+}
+.ng-caption {
+  color: var(--fg3);
+}
+.ng-meta {
+  text-transform: uppercase;
+  color: var(--fg4);
+}

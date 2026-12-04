@@ -1,0 +1,173 @@
+<!-- @dsCard group="Components" height=544 -->
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0}
+  *{box-sizing:border-box}
+  body{background:var(--paper);padding:24px;font-family:var(--font-sans)}
+
+  /* Borderless, minimal sheet — depth comes from soft shadow + fills, never outlines */
+  .form{background:var(--white);border-radius:var(--radius-lg);
+    box-shadow:0 1px 2px rgba(20,17,15,.05),0 24px 60px rgba(20,17,15,.10);overflow:hidden}
+
+  .head{padding:26px 28px 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .h-eyebrow{font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--marker-red)}
+  .h-title{font-size:24px;font-weight:700;letter-spacing:-.015em;margin:7px 0 0;color:var(--ink)}
+  .h-sub{font-style:italic;font-size:13.5px;color:var(--ink-soft);margin-top:5px}
+  .total{text-align:right;flex:none}
+  .total .lab{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--graphite)}
+  .total .amt{font-family:var(--font-display);font-size:42px;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-top:3px}
+
+  .body{padding:20px 28px 8px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+  label.fld{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite);display:block;margin-bottom:8px}
+
+  /* Filled fields — no border, focus shows a soft ring only */
+  textarea,input[type=text]{width:100%;font-family:var(--font-sans);font-size:14px;
+    color:var(--ink);background:var(--paper-2);border:0;border-radius:var(--radius-sm);
+    padding:13px 15px;outline:none;resize:none;transition:box-shadow .18s ease,background .18s ease}
+  textarea{height:96px}
+  textarea::placeholder,input::placeholder{color:var(--graphite)}
+  textarea:focus,input:focus{background:var(--white);box-shadow:0 0 0 1.5px var(--ink),0 0 0 5px rgba(242,183,5,.30)}
+  .row{margin-bottom:14px}
+  .row:last-child{margin-bottom:0}
+
+  /* Delivery — filled tiles, selection reads through elevation + a bold accent, not outlines */
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:var(--radius-sm);
+    cursor:pointer;background:var(--paper-2);transition:background .16s,box-shadow .16s,transform .16s}
+  .opt:hover{background:var(--paper)}
+  .opt input{margin:1px 0 0;accent-color:var(--marker-red);width:16px;height:16px;flex:none}
+  .opt .nm{font-weight:700;font-size:13px;color:var(--ink)}
+  .opt .desc{font-size:11.5px;color:var(--graphite);margin-top:3px;line-height:1.45}
+  .opt .price{font-weight:700;font-size:13px;color:var(--ink);margin-left:auto;white-space:nowrap}
+  .opt.sel{background:var(--white);box-shadow:0 1px 2px rgba(20,17,15,.05),0 10px 26px rgba(20,17,15,.10);transform:translateY(-1px)}
+  .opt.sel .price{color:var(--marker-red)}
+
+  .foot{padding:20px 28px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  /* Real PayPal button — official yellow, real logo, soft rounded, no outline */
+  .pp{flex:1;min-width:200px;display:flex;align-items:center;justify-content:center;
+    background:#ffc439;border:0;border-radius:var(--radius-sm);padding:15px 18px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(20,17,15,.06),0 8px 20px rgba(255,196,57,.36);
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,filter .18s}
+  .pp img{height:23px;display:block;pointer-events:none}
+  .pp:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,196,57,.5);filter:brightness(1.02)}
+  .pp:active{transform:translateY(0) scale(.99)}
+  .btn-mail{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);
+    border:0;border-radius:var(--radius-sm);padding:15px 18px;font-weight:700;font-size:14px;cursor:pointer;
+    text-decoration:none;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background .18s}
+  .btn-mail:hover{background:var(--ink-soft);transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,17,15,.22)}
+  .btn-mail:active{transform:translateY(0) scale(.99)}
+  .note{flex-basis:100%;font-size:11.5px;color:var(--graphite);line-height:1.55;margin-top:2px}
+  .note b{color:var(--ink)}
+
+  @media (max-width:600px){
+    .body{grid-template-columns:1fr;gap:18px}
+    .head{flex-direction:column;gap:10px}
+    .total{text-align:left}
+  }
+</style></head>
+<body>
+  <form class="form" id="cf" onsubmit="event.preventDefault();handlePay()">
+    <div class="head">
+      <div>
+        <div class="h-eyebrow">Commission · custom marker portrait</div>
+        <h2 class="h-title">Ask Naomi to draw someone.</h2>
+        <div class="h-sub">One small true detail is enough. I'll start tonight.</div>
+      </div>
+      <div class="total"><div class="lab">Total</div><div class="amt" id="amt">$36</div></div>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="row">
+          <label class="fld">Who should I draw?</label>
+          <textarea id="desc" placeholder="Their name, age, where they're from, and one small true detail — a song, a soup recipe, the way they laugh."></textarea>
+        </div>
+        <div class="row">
+          <label class="fld">Your email (so I can reply)</label>
+          <input type="text" id="email" placeholder="you@example.com">
+        </div>
+      </div>
+      <div>
+        <label class="fld">Delivery</label>
+        <div class="opts" id="opts">
+          <label class="opt sel" data-price="36"><input type="radio" name="dl" value="digital" checked>
+            <div><div class="nm">Digital scan</div><div class="desc">High-res PDF + JPG within 7 days</div></div>
+            <span class="price">$36</span></label>
+          <label class="opt" data-price="72"><input type="radio" name="dl" value="ship">
+            <div><div class="nm">Printed &amp; shipped</div><div class="desc">Original marker drawing on heavy paper, mailed worldwide</div></div>
+            <span class="price">$72</span></label>
+          <label class="opt" data-price="220"><input type="radio" name="dl" value="booklet">
+            <div><div class="nm">Full 10-page booklet</div><div class="desc">Their story, hand-bound. Includes the reunion page.</div></div>
+            <span class="price">$220</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <button type="button" class="pp" aria-label="Pay with PayPal" onclick="handlePay()"><img src="../../assets/paypal-logo.png" alt="PayPal"></button>
+      <a href="#" id="mailto" class="btn-mail">✉ Email Naomi directly</a>
+      <div class="note">Payments go through PayPal — Naomi receives your request by email the moment you check out. <b>100% of proceeds fund the next booklet.</b></div>
+    </div>
+  </form>
+
+<script>
+  var amt=document.getElementById('amt');
+  var opts=document.querySelectorAll('.opt');
+  function priceNow(){var r=document.querySelector('input[name=dl]:checked');return r?parseInt(r.closest('.opt').dataset.price,10):36}
+  function updateMail(){
+    var desc=document.getElementById('desc').value||'(no description yet)';
+    var em=document.getElementById('email').value||'(your email)';
+    var p=priceNow();
+    var body=encodeURIComponent('Hi Naomi,\n\nI\'d like to commission a portrait.\n\nFrom: '+em+'\nFormat: '+(document.querySelector('input[name=dl]:checked').value)+'\nAmount: $'+p+'\n\nWho to draw:\n'+desc+'\n\nThank you.');
+    document.getElementById('mailto').href='mailto:naomigal@gmail.com?subject=Commission%20request%20(%24'+p+')&body='+body;
+  }
+  opts.forEach(function(o){
+    o.addEventListener('click',function(){
+      opts.forEach(function(x){x.classList.remove('sel')});
+      o.classList.add('sel');
+      o.querySelector('input').checked=true;
+      amt.textContent='$'+priceNow();
+      updateMail();
+    });
+  });
+  document.getElementById('desc').addEventListener('input',updateMail);
+  document.getElementById('email').addEventListener('input',updateMail);
+  updateMail();
+  function handlePay(){updateMail();alert('Demo: would open PayPal Checkout for $'+priceNow()+' and email Naomi your brief.')}
+  window.handlePay=handlePay;
+
+  /* ---- match the site's language (set by the EN/ES toggle, shared via localStorage) ---- */
+  (function(){
+    var lang;
+    try { lang = localStorage.getItem('ng_lang'); } catch(e) {}
+    if (!lang) lang = ((navigator.language||'')+'').toLowerCase().indexOf('es')===0 ? 'es' : 'en';
+    if (lang !== 'es') return;
+    document.documentElement.lang = 'es';
+    var ES = {
+      "Commission · custom marker portrait": "Encargo · retrato a marcador personalizado",
+      "Ask Naomi to draw someone.": "Pídele a Naomi que dibuje a alguien.",
+      "One small true detail is enough. I'll start tonight.": "Basta con un pequeño detalle verdadero. Empiezo esta noche.",
+      "Who should I draw?": "¿A quién dibujo?",
+      "Your email (so I can reply)": "Tu correo (para poder responderte)",
+      "Delivery": "Entrega",
+      "Digital scan": "Escaneo digital",
+      "High-res PDF + JPG within 7 days": "PDF + JPG en alta resolución en 7 días",
+      "Printed & shipped": "Impreso y enviado",
+      "Original marker drawing on heavy paper, mailed worldwide": "Dibujo original a marcador sobre papel grueso, enviado a todo el mundo",
+      "Full 10-page booklet": "Cuadernillo completo de 10 páginas",
+      "Their story, hand-bound. Includes the reunion page.": "Su historia, encuadernada a mano. Incluye la página de reencuentro.",
+      "✉ Email Naomi directly": "✉ Escribirle a Naomi directamente",
+      "Payments go through PayPal — Naomi receives your request by email the moment you check out.": "Los pagos se procesan por PayPal — Naomi recibe tu pedido por correo apenas finalizas.",
+      "100% of proceeds fund the next booklet.": "El 100% de lo recaudado financia el próximo cuadernillo."
+    };
+    var PH = {
+      "Their name, age, where they're from, and one small true detail — a song, a soup recipe, the way they laugh.": "Su nombre, edad, de dónde es y un pequeño detalle verdadero — una canción, una receta de sopa, su forma de reír."
+    };
+    function norm(s){ return s.replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim(); }
+    var MAP={}; for(var k in ES){ MAP[norm(k)]=ES[k]; }
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false), n;
+    while((n=w.nextNode())){ var t=MAP[norm(n.nodeValue||'')]; if(t!=null && n.nodeValue.trim()) n.nodeValue=t; }
+    document.querySelectorAll('[placeholder]').forEach(function(el){ var t=PH[norm(el.getAttribute('placeholder')||'')]; if(t) el.setAttribute('placeholder',t); });
+  })();
+</script>
+</body></html>

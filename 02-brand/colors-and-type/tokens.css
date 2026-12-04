@@ -1,0 +1,92 @@
+/* Naomi Gal Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ink: #14110f;
+  --ink-soft: #2c2724;
+  --graphite: #656565;
+  --pencil: #9c9c9a;
+  --paper: #fbfbfa;
+  --paper-2: #f1f1f0;
+  --paper-deep: #e3e3e1;
+  --white: #ffffff;
+  --ribbon: #f2b705;
+  --ribbon-ink: #c8920a;
+  --ribbon-soft: #fceeb8;
+  --marker-red: #c8362b;
+  --marker-red-ink: #a52a20;
+  --marker-red-soft: #f6d9d3;
+  --memory: #7a1f1f;
+  --hope: #2f5d50;
+  --fg1: var(--ink);
+  --fg2: var(--ink-soft);
+  --fg3: var(--graphite);
+  --fg4: var(--pencil);
+  --bg1: var(--paper);
+  --bg2: var(--paper-2);
+  --bg3: var(--paper-deep);
+  --surface: var(--white);
+  --line: #dcdcda;
+  --line-strong: var(--ink);
+  --accent: var(--ribbon);
+  --accent-ink: var(--ribbon-ink);
+  --shadow-sheet: 0 1px 0 rgba(20,17,15,.04), 0 2px 8px rgba(20,17,15,.06);
+  --shadow-lift: 0 2px 4px rgba(20,17,15,.06), 0 12px 28px rgba(20,17,15,.12);
+  --shadow-press: inset 0 1px 3px rgba(20,17,15,.18);
+  --shadow-tape: 0 1px 2px rgba(20,17,15,.10);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 17px;
+  --text-md: 21px;
+  --text-lg: 27px;
+  --text-xl: 36px;
+  --text-2xl: 52px;
+  --text-3xl: 76px;
+  --text-4xl: 108px;
+  --leading-tight: 1.04;
+  --leading-snug: 1.18;
+  --leading-body: 1.6;
+  --track-hand: -0.05em;
+  --track-display: 0em;
+  --track-tight: -0.01em;
+  --track-eyebrow: 0.22em;
+  --font-sans: "Helvetica Now", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Helvetica Compressed", "Helvetica Now", Arial Narrow, sans-serif;
+  --font-rounded: "Helvetica Rounded", "Helvetica Now", sans-serif;
+  --font-hand: "Naomi Hand", "Bradley Hand", "Marker Felt", cursive;
+}
+.ng-eyebrow { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.22em; }
+.ng-display { font-family: var(--font-display); font-size: 108px; line-height: 1.04; font-weight: 400; letter-spacing: 0em; }
+.ng-h1 { font-family: var(--font-sans); font-size: 52px; line-height: 1.04; font-weight: 700; letter-spacing: -0.01em; }
+.ng-h2 { font-family: var(--font-sans); font-size: 36px; line-height: 1.18; font-weight: 700; letter-spacing: -0.01em; }
+.ng-h3 { font-family: var(--font-sans); font-size: 21px; line-height: 1.18; font-weight: 700; }
+.ng-lede { font-family: var(--font-sans); font-size: 21px; line-height: 1.6; font-weight: 300; }
+.ng-body { font-family: var(--font-sans); font-size: 17px; line-height: 1.6; font-weight: 400; }
+.ng-story { font-family: var(--font-sans); font-size: 21px; line-height: 1.6; font-weight: 400; font-style: italic; }
+.ng-caption { font-family: var(--font-sans); font-size: 14px; line-height: 1.18; font-weight: 400; }
+.ng-meta { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+@font-face { font-family: "Helvetica Now"; src: url("fonts/Helvetica-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Now"; src: url("fonts/Helvetica.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Now"; src: url("fonts/Helvetica-Oblique.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Helvetica Now"; src: url("fonts/Helvetica-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Now"; src: url("fonts/Helvetica-BoldOblique.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Helvetica Compressed"; src: url("fonts/Helvetica-Compressed.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Helvetica Rounded"; src: url("fonts/Helvetica-Rounded-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Naomi Hand"; src: url("fonts/NaomiHand-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }

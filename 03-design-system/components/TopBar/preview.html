@@ -1,0 +1,59 @@
+<!-- @dsCard group="Components" height=92 width=900 subtitle="The sticky dark nav + always-on hostage day strip" -->
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0}
+  *{box-sizing:border-box}
+  body{background:var(--paper);font-family:var(--font-sans)}
+  /* ===== Top bar ===== */
+  .bar{background:rgba(20,20,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(247,242,233,.10)}
+  .inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+    gap:24px;padding:14px 28px}
+  .logo{height:34px;display:block;filter:invert(1)}
+  nav{display:flex;align-items:center;gap:26px}
+  .lnk{position:relative;cursor:pointer;font-weight:700;font-size:14.5px;letter-spacing:.01em;
+    color:rgba(247,242,233,.62);padding-bottom:5px;text-decoration:none}
+  .lnk.active{color:var(--paper)}
+  .lnk.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:var(--marker-red);border-radius:2px}
+  .cta{background:var(--marker-red);color:#fff;font-weight:700;font-size:14px;border:0;
+    border-radius:var(--radius-sm);padding:10px 18px;cursor:pointer}
+  .lang{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:8px;
+    border:1px solid rgba(247,242,233,.22)}
+  .lang button{border:0;cursor:pointer;padding:5px 9px;font-family:var(--font-sans);font-weight:700;
+    font-size:12px;letter-spacing:.05em;line-height:1;border-radius:6px;background:transparent;color:rgba(247,242,233,.58)}
+  .lang button.on{background:var(--paper);color:var(--ink)}
+  /* ===== Day strip ===== */
+  .day{background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;
+    gap:14px;padding:7px 16px;font-size:12.5px;letter-spacing:.02em}
+  .day .rib{width:10px;height:13px;display:block}
+  .day b{font-weight:700}
+  .day .sep{opacity:.55}
+  .day .soft{opacity:.85}
+  .day a{color:var(--ribbon);font-weight:700;text-decoration:none}
+</style></head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="inner">
+        <img class="logo" src="../../assets/naomi-logo.svg" alt="@naomiygal">
+        <nav>
+          <a class="lnk active">Hostages</a>
+          <a class="lnk">Books</a>
+          <a class="lnk">About</a>
+          <a class="lnk">Appearances</a>
+          <a class="lnk">Shop</a>
+          <button class="cta">Commission</button>
+          <span class="lang"><button class="on">EN</button><button>ES</button></span>
+        </nav>
+      </div>
+    </div>
+    <div class="day">
+      <svg class="rib" viewBox="0 0 20 26" fill="none" aria-hidden="true">
+        <path d="M10 13 L4 24 M10 13 L16 24" stroke="var(--ribbon)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M10 14 C4 10 4 3 8 2 C11 1.2 12 5 10 8 C8 11 5 12 10 14 C15 12 12 11 10 8 C8 5 9 1.2 12 2 C16 3 16 10 10 14 Z" stroke="var(--ribbon)" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <b>DAY 615</b><span class="sep">·</span><span class="soft">Still waiting. Still drawing.</span><span class="sep">·</span><a href="#">Bring them home</a>
+    </div>
+  </header>
+</body></html>

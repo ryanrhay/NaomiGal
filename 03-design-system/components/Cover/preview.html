@@ -1,0 +1,68 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Naomi Gal</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--paper); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .ink { fill:var(--ink); }
+  .red { fill:var(--marker-red); }
+  .wash { fill:var(--marker-red-soft); }
+  .ribbon { fill:var(--ribbon); }
+  .slab { rx:var(--radius-xl); }
+  .sheet { rx:var(--radius-lg); }
+  .card { rx:var(--radius-md); }
+  .chip { rx:var(--radius-sm); }
+  .tile { rx:var(--radius-none); }
+  .tile.cut { fill:var(--paper); }
+  .tile.home { fill:var(--ribbon); }
+  /* name and tagline in flow, pinned by the block's bottom edge */
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-weight:400; font-size:104px; line-height:.95; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 2px; font-size:14px; line-height:20px; color:var(--graphite); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      ink 208x288 slab bled off the top and right edges (the marker, the brand's core) · marker-red 128x192 (her red pen, the primary) · marker-red-soft 112x112 (the wash, for relief) · ribbon 48x48 (the civic accent, kept small because it is scoped) — about a third of 960x288
+  arrangement one tall ink slab with satellites stepping down to the left, bottoms on one line space-5 above the edge, space-4 gutters
+  pattern     tiles, from the wall of faces ("a grid of small portraits ... one tile may go ribbon-yellow to mark a homecoming"): 5x3 square tiles cut into the slab in paper, one in ribbon
+  scales      sides in space-2 multiples; gutters space-4; tiles space-5 at a space-5 + space-1 pitch (the wall's 4px gutters); corners radius-xl slab, radius-lg red, radius-md wash, radius-sm ribbon, radius-none tiles
+-->
+<rect class="ribbon chip" x="24" y="88" width="48" height="48" rx="10"/>
+<rect class="wash card" x="24" y="152" width="112" height="112" rx="14"/>
+<rect class="red sheet" x="152" y="72" width="128" height="192" rx="20"/>
+<rect class="ink slab" x="296" y="-24" width="208" height="288" rx="28"/>
+<rect class="tile cut" x="328" y="152" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="356" y="152" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="384" y="152" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="412" y="152" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="440" y="152" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="328" y="180" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="356" y="180" width="24" height="24" rx="0"/>
+<rect class="tile home" x="384" y="180" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="412" y="180" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="440" y="180" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="328" y="208" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="356" y="208" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="384" y="208" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="412" y="208" width="24" height="24" rx="0"/>
+<rect class="tile cut" x="440" y="208" width="24" height="24" rx="0"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Naomi <br>Gal</h1>
+<p class="tag">Drawn so we don&#8217;t forget.</p>
+</div>
+</div>
+</body>
+</html>

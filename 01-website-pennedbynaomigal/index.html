@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Naomi Gal · heARTist</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Naomi Gal draws the person behind every name, one marker and one face at a time. Portraits, exhibitions, talks and the heARTwork Foundation.">
+  <link rel="icon" href="assets/naomi-logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="https://pennedbynaomigal.com/">
+  <link rel="alternate" hreflang="es" href="https://pennedbynaomigal.com/?lang=es">
+  <link rel="canonical" href="https://pennedbynaomigal.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Penned by Naomi Gal">
+  <meta property="og:url" content="https://pennedbynaomigal.com/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_AR">
+  <meta property="og:title" content="Naomi Gal · heARTist">
+  <meta property="og:description" content="One marker, one face at a time. Portraits that give the person behind every name their face back, from hostage squares in Israel to the Argentine Congress.">
+  <meta property="og:image" content="https://pennedbynaomigal.com/assets/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://pennedbynaomigal.com/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Naomi Gal holding two of her marker portraits in front of a drawn Buenos Aires skyline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Naomi Gal · heARTist">
+  <meta name="twitter:description" content="One marker, one face at a time. Portraits that give the person behind every name their face back.">
+  <meta name="twitter:image" content="https://pennedbynaomigal.com/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="Naomi Gal holding two of her marker portraits in front of a drawn Buenos Aires skyline.">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    html, body { margin:0; padding:0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button { font-family: var(--font-sans); }
+    a { color: inherit; }
+    ::selection { background: var(--ribbon); color: var(--ink); }
+    @keyframes ng-ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ng-ticker { animation: ng-ticker-scroll var(--ticker-dur, 200s) linear infinite; }
+    .ng-ticker:hover { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .ng-ticker { animation: none; } }
+
+    /* Top-bar logo — subtle lift, springs back on press */
+    .ng-logo-btn { background:none; border:0; padding:0; margin:0; cursor:pointer;
+      display:flex; align-items:center; transition:transform .22s cubic-bezier(.34,1.56,.64,1); }
+    .ng-logo-btn:hover { transform:translateY(-1px); }
+    .ng-logo-btn:active { transform:translateY(0) scale(.96); }
+
+    /* Top-bar nav links — animated marker underline that wipes in on hover/active */
+    .ng-nav-link { position:relative; cursor:pointer; text-decoration:none;
+      font-family:var(--font-sans); font-weight:700; font-size:14.5px; letter-spacing:.01em;
+      color:rgba(251,251,250,.62); padding-bottom:5px; transition:color .22s ease; }
+    .ng-nav-link:hover { color:var(--paper); }
+    .ng-nav-link.is-active { color:var(--paper); }
+    .ng-nav-link::after { content:''; position:absolute; left:0; right:0; bottom:0; height:3px;
+      background:var(--marker-red); border-radius:2px;
+      transform:scaleX(0); transform-origin:left center;
+      transition:transform .32s cubic-bezier(.65,0,.35,1); }
+    .ng-nav-link:hover::after { transform:scaleX(1); }
+    .ng-nav-link.is-active::after { transform:scaleX(1); transform-origin:left center; }
+    @media (prefers-reduced-motion: reduce) {
+      .ng-nav-link::after, .ng-logo-btn { transition:none; }
+    }
+
+    /* ===== Hero background: a slow crossfade between five photographs ===== */
+    .ng-hero { position: relative; isolation: isolate; }
+    .ng-hero-grid { position: relative; z-index: 3; }
+    .ng-hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .ng-hero-bg img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      opacity: 0; filter: grayscale(1) contrast(1.04) brightness(1.02);
+      will-change: opacity;
+      animation: ng-hero-fade 47.5s ease-in-out infinite;
+    }
+    .ng-hero-bg img { --hero-op: .46; }
+    .ng-hero-bg img:nth-child(1) { animation-delay: 0s; }
+    .ng-hero-bg img:nth-child(2) { animation-delay: 9.5s; }
+    .ng-hero-bg img:nth-child(3) { animation-delay: 19s; }
+    .ng-hero-bg img:nth-child(4) { animation-delay: 28.5s; }
+    .ng-hero-bg img:nth-child(5) { animation-delay: 38s; }
+    @keyframes ng-hero-fade {
+      0%   { opacity: 0; }
+      4%   { opacity: var(--hero-op, .19); }
+      17%  { opacity: var(--hero-op, .19); }
+      21%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    /* paper veil, keeps the type crisp over the imagery */
+    .ng-hero-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(90deg, var(--paper) 0%, var(--paper) 30%, rgba(251,251,250,.62) 58%, rgba(251,251,250,.30) 100%),
+        linear-gradient(180deg, var(--paper) 0%, rgba(251,251,250,0) 22%, rgba(251,251,250,0) 72%, var(--paper) 100%); }
+    @media (max-width: 920px) {
+      .ng-hero-veil { background:
+        linear-gradient(180deg, rgba(251,251,250,.7) 0%, rgba(251,251,250,.46) 40%, rgba(251,251,250,.58) 72%, var(--paper) 100%); }
+      .ng-hero-bg img { --hero-op: .36; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ng-hero-bg img { animation: none; opacity: 0; }
+      .ng-hero-bg img:first-child { opacity: var(--hero-op, .19); }
+    }
+
+    /* ===== Dark hero — same slideshow, tuned to bloom out of the ink ===== */
+    .ng-hero-bg.is-ink img { --hero-op: .5;
+      filter: grayscale(1) contrast(1.08) brightness(1.14);
+      mix-blend-mode: screen; }
+    .ng-hero-veil-ink { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(90deg, var(--ink) 0%, var(--ink) 26%, rgba(20,17,15,.55) 62%, rgba(20,17,15,.18) 100%),
+        linear-gradient(180deg, var(--ink) 0%, rgba(20,17,15,0) 26%, rgba(20,17,15,0) 70%, var(--ink) 100%); }
+    @media (max-width: 920px) {
+      .ng-hero-veil-ink { background:
+        linear-gradient(180deg, rgba(20,17,15,.5) 0%, rgba(20,17,15,.32) 44%, rgba(20,17,15,.5) 76%, var(--ink) 100%); }
+      .ng-hero-bg.is-ink img { --hero-op: .4; }
+    }
+
+    /* Shopify Buy Button — fit the storefront into the brand grid */
+    .ng-shopify .shopify-buy__collection-products { display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:20px; margin:0; }
+    .ng-shopify .shopify-buy__product { max-width:none; }
+    .ng-foot-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 24px; }
+    @media (max-width: 560px) {
+      .ng-foot-bottom { flex-direction:column; align-items:center; text-align:center; gap:8px; }
+    }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="router.js"></script>
+  <script src="data.js"></script>
+  <script src="image-slot.js"></script>
+  <script src="i18n.js"></script>
+  <script type="text/babel" src="primitives.js"></script>
+  <script type="text/babel" src="chrome.js"></script>
+  <script type="text/babel" src="home.js"></script>
+  <script type="text/babel" src="about.js"></script>
+  <script type="text/babel" src="gallery.js"></script>
+  <script type="text/babel" src="story.js"></script>
+  <script type="text/babel" src="shop.js"></script>
+  <script type="text/babel" src="speaking.js"></script>
+  <script type="text/babel" src="news.js"></script>
+  <script type="text/babel" src="foundation.js"></script>
+  <script type="text/babel" src="app.js"></script>
+</body>
+</html>
