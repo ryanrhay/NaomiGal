@@ -27,7 +27,7 @@ function Hero({ go }) {
           <Reveal delay={260}>
             <p style={{ fontFamily:'var(--font-sans)', fontWeight:300, fontSize:'clamp(17px,4.2vw,22px)', lineHeight:1.55,
               color:'var(--ink-soft)', maxWidth:560, margin:'clamp(22px,4vw,34px) 0 clamp(24px,4vw,32px)' }}>
-              From October 7 hostages to presidents, drawn one face at a time.
+              From October 7 hostage to presidents, drawn one face at a time.
             </p>
           </Reveal>
           <Reveal delay={380}>
